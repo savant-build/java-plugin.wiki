@@ -1,1 +1,90 @@
-Welcome to the savant-java-plugin wiki!
+The Java plugin allows you to build Java projects. This plugin includes methods for compiling, jarring, and cleaning a Java project.
+
+# Layout
+
+The default layout for a Java project's is:
+
+```
+project
+   |- src/main
+   |       |- java        <- Your main Java source files go here
+   |       |- resources   <- Your main resources (files that are needed at runtime and will be placed into the JAR)
+   |
+   |- src/test
+   |       |- java        <- Your test Java source files go here
+   |       |- resources   <- Your test resources (files that are needed at test-time and will be placed into the test JAR)
+   |
+   |- build
+   |    |- classes
+   |    |     |- main     <- The main Java source files are compiled into this directory and the main resources are copied into this directory
+   |    |     |- test     <- The test Java source files are compiled into this directory and the test resources are copied into this directory
+   |    |
+   |    |- jars           <- The JAR files that contain your compiled Java files are created here
+```
+
+You can change the layout via the **JavaLayout** class. The JavaPlugin class has a member field named **layout** that is the main instance of this class. Here's an example:
+
+```
+java.layout.mainSourceDirectory = Paths.get("source/main/java")
+java.layout.testSourceDirectory = Paths.get("source/test/java")
+```
+
+This changes the location of the source files from **src/main/java** and **src/test/java** to **source/main/java** and **source/test/java**.
+
+
+# Settings
+
+The Java plugin has one required setting, which defines the Java version to compile with. The settings for the plugin are configured via the **JavaSettings** class. The **JavaPlugin** class has a field named **settings** that is the main instance of this class. Here is an example of configuring the plugin:
+
+```groovy
+java.settings.javaVersion = "1.7"
+```
+
+This property specifies the version of Java to use, but you must also configure the location of the JDK on your computer. The location of the JDK is configured in the file **~/.savant/plugins/org.savantbuild.plugin.java.properties**. Here's an example of the **~/.savant/plugins/org.savantbuild.plugin.java.properties** file for a Mac:
+
+```
+1.6=/Library/Java/JavaVirtualMachines/1.6.0_65-b14-462.jdk/Contents/Home
+1.7=/Library/Java/JavaVirtualMachines/jdk1.7.0_10.jdk/Contents/Home
+1.8=/Library/Java/JavaVirtualMachines/jdk1.8.0.jdk/Contents/Home
+```
+
+This class has additional fields that allow you to configure the command-line arguments passed to the javac compiler, and the dependencies to include during compilation. You can refer to the JavaDoc for that class for more information.
+
+
+# Compiling
+
+The **compile** method on the Java plugin allows you to compile the Java source files. This compiles both the main and test source files in the project and it also copies the main and test resource files to the build directory. Here's an example of calling this method:
+
+```groovy
+java.compile()
+```
+
+You an also compile the main or test source files separately using the *compileMain** and **compileTest** methods like this:
+
+```groovy
+java.compileMain()
+java.compileTest()
+```
+
+
+# Jarring
+
+The **jar** method on the Java plugin allows you to build the project Jar files. This produces two Jar files, the main Jar and the test Jar. The main Jar contains all of the files from the **build/classes/main** directory and the test Jar file contains all of the files from the **build/classes/test** directory. Here is an example of using this method.
+
+```groovy
+java.jar()
+```
+
+
+# Cleaning
+
+The **clean** method on the Java plugin simply deletes the **build** directory. Here's an example of using this method:
+
+```groovy
+java.clean()
+```
+
+
+# Advanced Usage
+
+The Java plugin also defines a few more advanced methods for compiling Java files in any directory to any directory or copying resources from any directory, to any directory. Refer to the JavaDoc of the plugin for more information.
