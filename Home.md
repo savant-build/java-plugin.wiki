@@ -1,5 +1,14 @@
 The Java plugin allows you to build Java projects. This plugin includes methods for compiling, jarring, and cleaning a Java project.
 
+# Loading the Plugin
+
+Here is how you load this plugin:
+
+```groovy
+java = loadPlugin(id: "org.savantbuild.plugin:java:0.1.0")
+```
+
+
 # Layout
 
 The default layout for a Java project's is:
