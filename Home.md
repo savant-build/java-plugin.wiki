@@ -1,6 +1,6 @@
 The Java plugin allows you to build Java projects. This plugin includes methods for compiling, jarring, and cleaning a Java project.
 
-**LATEST VERSION: 0.1.2**
+**LATEST VERSION: 0.2.0**
 
 
 # Loading the Plugin
@@ -8,7 +8,7 @@ The Java plugin allows you to build Java projects. This plugin includes methods 
 Here is how you load this plugin:
 
 ```groovy
-java = loadPlugin(id: "org.savantbuild.plugin:java:0.1.2")
+java = loadPlugin(id: "org.savantbuild.plugin:java:0.2.0")
 ```
 
 
@@ -41,7 +41,14 @@ java.layout.mainSourceDirectory = Paths.get("source/main/java")
 java.layout.testSourceDirectory = Paths.get("source/test/java")
 ```
 
-This changes the location of the source files from **src/main/java** and **src/test/java** to **source/main/java** and **source/test/java**.
+This changes the location of the source files from **src/main/java** and **src/test/java** to **source/main/java** and **source/test/java**. You can also change these locations as well using the same method in the example above:
+
+* docDirectory
+* jarOutputDirectory
+* mainResourceDirectory
+* mainBuildDirectory
+* testResourceDirectory
+* testBuildDirectory
 
 
 # Settings
@@ -60,7 +67,71 @@ This property specifies the version of Java to use, but you must also configure 
 1.8=/Library/Java/JavaVirtualMachines/jdk1.8.0.jdk/Contents/Home
 ```
 
-This class has additional fields that allow you to configure the command-line arguments passed to the javac compiler, and the dependencies to include during compilation. You can refer to the JavaDoc for that class for more information.
+This class has additional fields that allow you to configure the command-line arguments passed to the javac compiler, and the dependencies to include during compilation. Here are the additional parameters:
+
+## Compiler Arguments
+
+You can specify additional parameters to the Java compiler using the **compilerArguments** field on the settings class. Here is an example:
+
+```groovy
+java.settings.compilerArguments = "-g"
+```
+
+This will enable debug information be included by the Java compiler. This is actually the default setting for this field.
+
+## Doc Arguments
+
+You can specify additional parameters to the Java doc generator using the **docArguments** field on the settings class. Here is an example:
+
+```groovy
+java.settings.docArguments = "-footer '<span>Copyright 2014 My Company</span>'"
+```
+
+## Compile Dependencies
+
+You can change the dependencies that are included in the classpath during compilation. This is an advanced setting and should be only used in very special cases. This setting controlled by the **mainDependencies** and **testDependencies** fields. This fields are a List of Maps. Each Map defines a dependency group to include and also whether or not transitive dependencies are included and what transitive dependency groups are also included. Here is an example:
+
+```groovy
+java.settings.mainDependencies = [
+    [group: "compile", transitive: false, fetchSource: false],
+    [group: "provided", transitive: false, fetchSource: false]
+  ]
+java.settings.testDependencies =  [
+    [group: "compile", transitive: false, fetchSource: false],
+    [group: "test-compile", transitive: false, fetchSource: false],
+    [group: "provided", transitive: false, fetchSource: false]
+  ]
+
+```
+
+This defines that the project's **compile** and **provided** dependency groups should be included when the main classes are compiled but transitive dependencies are not included. Likewise, this includes the **compile**, **test-compile** and **provided** dependency groups are included when the test classes are compiled, but transitive dependencies are not. This is the default setting and should be used in almost every project, but you can modify these setting if necessary. If you choose to change these definitions, the attributes you can specify for dependency definitions are:
+
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| group | The dependency group to include | String | true |
+| transitive | Determines if transitive dependencies are included or not | boolean | true |
+| fetchSource | Determines if the source for the dependencies or downloaded or not | boolean | true |
+| transitiveGroups | The transitive dependency groups to fetch. This is only used if transitive is set to true | List\<String> | false |
+
+## JAR Manifest
+
+You can control the manifest attributes for the JAR file that the Java plugin builds for your project. This plugin ensures that these manifest attributes are always set:
+
+* Manifest-Version - this is set to **1.0**
+* Implementation-Version - this is set to the project version
+* Implementation-Vendor - this is set to the group and name of the project concatenated together with a dot separator
+* Specification-Version - this is set to the project version
+* Specification-Vendor - this is set to the group and name of the project concatenated together with a dot separator
+
+Here is an example of setting additional manifest attributes or overriding the defaults listed above:
+
+```groovy
+groovy.settings.jarManifest = [
+    "Implementation-Vendor": "My Company",
+    "Specification-Vendor": "My Company",
+    "Main-Class": "com.mycompany.Main"
+  ]
+```
 
 
 # Compiling
