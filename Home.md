@@ -1,9 +1,11 @@
+# Java Plugin
+
 The Java plugin allows you to build Java projects. This plugin includes methods for compiling, jarring, and cleaning a Java project.
 
 **LATEST VERSION: 0.2.0**
 
 
-# Loading the Plugin
+## Loading the Plugin
 
 Here is how you load this plugin:
 
@@ -12,7 +14,7 @@ java = loadPlugin(id: "org.savantbuild.plugin:java:0.2.0")
 ```
 
 
-# Layout
+## Layout
 
 The default layout for a Java project's is:
 
@@ -51,7 +53,7 @@ This changes the location of the source files from **src/main/java** and **src/t
 * testBuildDirectory
 
 
-# Settings
+## Settings
 
 The Java plugin has one required setting, which defines the Java version to compile with. The settings for the plugin are configured via the **JavaSettings** class. The **JavaPlugin** class has a field named **settings** that is the main instance of this class. Here is an example of configuring the plugin:
 
@@ -69,7 +71,7 @@ This property specifies the version of Java to use, but you must also configure 
 
 This class has additional fields that allow you to configure the command-line arguments passed to the javac compiler, and the dependencies to include during compilation. Here are the additional parameters:
 
-## Compiler Arguments
+### Compiler Arguments
 
 You can specify additional parameters to the Java compiler using the **compilerArguments** field on the settings class. Here is an example:
 
@@ -79,7 +81,7 @@ java.settings.compilerArguments = "-g"
 
 This will enable debug information be included by the Java compiler. This is actually the default setting for this field.
 
-## Doc Arguments
+### Doc Arguments
 
 You can specify additional parameters to the Java doc generator using the **docArguments** field on the settings class. Here is an example:
 
@@ -87,7 +89,7 @@ You can specify additional parameters to the Java doc generator using the **docA
 java.settings.docArguments = "-footer '<span>Copyright 2014 My Company</span>'"
 ```
 
-## Compile Dependencies
+### Compile Dependencies
 
 You can change the dependencies that are included in the classpath during compilation. This is an advanced setting and should be only used in very special cases. This setting controlled by the **mainDependencies** and **testDependencies** fields. This fields are a List of Maps. Each Map defines a dependency group to include and also whether or not transitive dependencies are included and what transitive dependency groups are also included. Here is an example:
 
@@ -113,7 +115,7 @@ This defines that the project's **compile** and **provided** dependency groups s
 | fetchSource | Determines if the source for the dependencies or downloaded or not | boolean | true |
 | transitiveGroups | The transitive dependency groups to fetch. This is only used if transitive is set to true | List\<String> | false |
 
-## JAR Manifest
+### JAR Manifest
 
 You can control the manifest attributes for the JAR file that the Java plugin builds for your project. This plugin ensures that these manifest attributes are always set:
 
@@ -134,7 +136,7 @@ groovy.settings.jarManifest = [
 ```
 
 
-# Compiling
+## Compiling
 
 The **compile** method on the Java plugin allows you to compile the Java source files. This compiles both the main and test source files in the project and it also copies the main and test resource files to the build directory. Here's an example of calling this method:
 
@@ -150,7 +152,7 @@ java.compileTest()
 ```
 
 
-# Jarring
+## Jarring
 
 The **jar** method on the Java plugin allows you to build the project Jar files. This produces two Jar files, the main Jar and the test Jar. The main Jar contains all of the files from the **build/classes/main** directory and the test Jar file contains all of the files from the **build/classes/test** directory. Here is an example of using this method.
 
@@ -159,7 +161,7 @@ java.jar()
 ```
 
 
-# Cleaning
+## Cleaning
 
 The **clean** method on the Java plugin simply deletes the **build** directory. Here's an example of using this method:
 
@@ -168,6 +170,6 @@ java.clean()
 ```
 
 
-# Advanced Usage
+## Advanced Usage
 
 The Java plugin also defines a few more advanced methods for compiling Java files in any directory to any directory or copying resources from any directory, to any directory. Refer to the JavaDoc of the plugin for more information.
