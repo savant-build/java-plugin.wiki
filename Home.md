@@ -2,9 +2,7 @@
 
 The Java plugin allows you to build Java projects. This plugin includes methods for compiling, jarring, and cleaning a Java project.
 
-**LATEST VERSION: 0.4.4**
-
-**NOTE:** _The 0.4.4 version of this plugin is only compatible with Savant version 0.4.0 or higher. If you are running Savant version 0.2.x, use a 0.2.x version of this plugin. If you are running Savant version 0.3.x, use a 0.3.x version of this plugin.
+**LATEST VERSION: 1.0.0**
 
 
 ## Loading the Plugin
@@ -12,7 +10,7 @@ The Java plugin allows you to build Java projects. This plugin includes methods 
 Here is how you load this plugin:
 
 ```groovy
-java = loadPlugin(id: "org.savantbuild.plugin:java:0.4.4")
+java = loadPlugin(id: "org.savantbuild.plugin:java:1.0.0")
 ```
 
 
@@ -89,6 +87,14 @@ You can specify additional parameters to the Java doc generator using the **docA
 
 ```groovy
 java.settings.docArguments = "-footer '<span>Copyright 2014 My Company</span>'"
+```
+
+### Additional Library Directories
+
+In some cases, you don't have access to a Savant repository that contains certain JAR files that you need for compilation. The best practice is to add the missing JAR files to a Savant repository and use Savant's dependency management system to manage them. However, some 3rd party JAR files might have unknown transitive dependencies. Rather than trying to figure out all of these complex dependencies, Savant provides you with a simple way to include additional JARs in the compile time classpath. You can specify 1 or more directories that contain JAR files and Savant will include all of the JAR files in the classpath. Here is an example:
+
+```groovy
+java.settings.libraryDirectories = ["lib"]
 ```
 
 ### Compile Dependencies
